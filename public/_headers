@@ -1,0 +1,19 @@
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+# Viewer page: can never capture the screen, camera or microphone, even if it were compromised.
+/watch*
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=(), fullscreen=(self)
+
+# Sharer page: may capture the screen only. Camera and microphone stay blocked.
+/share*
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=(self), screen-wake-lock=(self)
+
+/
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=()

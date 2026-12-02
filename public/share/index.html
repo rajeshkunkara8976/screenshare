@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Share my screen — Screenshare</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+  <p><a href="/">← Back</a></p>
+  <h1>Share my screen</h1>
+
+  <section id="start-view" class="card">
+    <p>Your browser will ask what to share (a screen, window or tab). You'll then get a one-time code to give to the viewer.</p>
+    <ul class="facts muted">
+      <li>The viewer can only watch. They cannot control your computer.</li>
+      <li>No audio, camera or microphone is shared.</li>
+      <li>Keep this tab open: the session lasts as long as it stays open.</li>
+    </ul>
+    <div class="row"><button id="start-btn" class="primary" type="button">Start sharing</button></div>
+    <p id="start-error" class="error" role="alert"></p>
+  </section>
+
+  <section id="live-view" hidden>
+    <div class="card">
+      <h2>Your code</h2>
+      <div id="code" class="code" aria-live="polite"></div>
+      <div class="row">
+        <button id="copy-code" type="button">Copy code</button>
+        <button id="copy-link" type="button">Copy link</button>
+      </div>
+      <p class="muted">Give this code only to the person who should watch. It works for this session only.</p>
+    </div>
+
+    <div class="card">
+      <p><span class="badge">Status</span> <span id="status" class="status" role="status"></span></p>
+      <p id="viewer-state"></p>
+      <div id="approval" class="card approval" role="alertdialog" aria-labelledby="approval-title" hidden>
+        <h2 id="approval-title">Allow this person to watch your screen?</h2>
+        <p class="muted">They entered your code. They will see everything on the screen you chose to share. They cannot control it.</p>
+        <div class="row">
+          <button id="allow-btn" class="primary" type="button">Allow</button>
+          <button id="deny-btn" type="button">Deny</button>
+        </div>
+      </div>
+      <div class="row">
+        <button id="kick-btn" type="button" hidden>Disconnect viewer</button>
+        <button id="stop-btn" class="danger" type="button">Stop sharing</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="ended-view" class="card" hidden>
+    <h2>Sharing ended</h2>
+    <p id="ended-reason"></p>
+    <button id="restart-btn" class="primary" type="button">Start a new session</button>
+  </section>
+</main>
+<script type="module" src="/assets/share.js"></script>
+</body>
+</html>

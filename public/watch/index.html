@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Watch a screen — Screenshare</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+  <p><a href="/">← Back</a></p>
+  <h1>Watch a screen</h1>
+
+  <section id="join-view" class="card">
+    <form id="join-form" autocomplete="off">
+      <label for="code-input"><strong>Enter the code you were given</strong></label>
+      <p><input id="code-input" type="text" inputmode="text" maxlength="14" placeholder="XXXX-XXXX-XXXX" spellcheck="false" autocapitalize="characters" autofocus></p>
+      <div class="row"><button id="join-btn" class="primary" type="submit">Connect</button></div>
+      <p id="join-error" class="error" role="alert"></p>
+    </form>
+    <p class="muted">You will only be able to watch. You can't control the other computer, and your camera and microphone are never used.</p>
+  </section>
+
+  <section id="watch-view" hidden>
+    <p><span class="badge">Status</span> <span id="status" class="status" role="status"></span></p>
+    <video id="video" autoplay playsinline muted hidden></video>
+    <div class="row">
+      <button id="fullscreen-btn" type="button" hidden>Full screen</button>
+      <button id="leave-btn" type="button">Leave</button>
+    </div>
+  </section>
+
+  <section id="ended-view" class="card" hidden>
+    <h2>Disconnected</h2>
+    <p id="ended-reason"></p>
+    <button id="retry-btn" class="primary" type="button">Enter another code</button>
+  </section>
+</main>
+<script type="module" src="/assets/watch.js"></script>
+</body>
+</html>
