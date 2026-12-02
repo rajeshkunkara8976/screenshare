@@ -1,0 +1,23 @@
+{
+  "name": "screenshare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "View-only, zero-install, code-based screen sharing on Cloudflare (Workers + Durable Objects + WebRTC)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.worker.json",
+    "test": "vitest run",
+    "test:e2e": "npm run build && playwright test"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "@playwright/test": "^1.65.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  }
+}
